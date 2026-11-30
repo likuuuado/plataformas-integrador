@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://bs8nk23b45co1" path="res://Assets/Treasure Hunters/Treasure Hunters/Palm Tree Island/Sprites/Terrain/Terrain (32x32).png" id="1_g3dvk"]
 [ext_resource type="Texture2D" uid="uid://cdvakd7djhwpe" path="res://Assets/Treasure Hunters/Treasure Hunters/Pirate Ship/Sprites/Tilesets/Platforms (32x32).png" id="2_4hew7"]
+[ext_resource type="Texture2D" uid="uid://ctx3efh3lt4pj" path="res://Assets/Treasure Hunters/Treasure Hunters/Palm Tree Island/Sprites/Objects/Spikes/Spikes.png" id="3_u2u0v"]
+[ext_resource type="Script" uid="uid://dtarwhrr32v55" path="res://Scripts/espinas.gd" id="4_wxw8o"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4hew7"]
 texture = ExtResource("1_g3dvk")
@@ -422,8 +424,24 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_4hew7")
 sources/1 = SubResource("TileSetAtlasSource_u2u0v")
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wxw8o"]
+texture = ExtResource("3_u2u0v")
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_aoydg"]
+physics_layer_0/collision_layer = 4
+sources/0 = SubResource("TileSetAtlasSource_wxw8o")
+
 [node name="Node2D" type="Node2D" unique_id=191269363]
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=536779271]
+[node name="Nivel" type="TileMapLayer" parent="." unique_id=536779271]
 tile_map_data = PackedByteArray("AAD9/wQAAAAIAAAAAAD9/wUAAAAIAAEAAAD9/wYAAAAIAAIAAAD9/wcAAAAIAAMAAAD9/wgAAAAIAAQAAAD9/wkAAAAIAAUAAAD+/wQAAAACAAAAAAD+/wUAAAACAAEAAAD+/wYAAAACAAIAAAD+/wcAAAACAAMAAAD+/wgAAAACAAQAAAD+/wkAAAACAAUAAAD//wQAAAADAAAAAAD//wUAAAADAAEAAAD//wYAAAADAAIAAAD//wcAAAADAAMAAAD//wgAAAADAAQAAAD//wkAAAADAAUAAAAAAAQAAAADAAAAAAAAAAUAAAADAAEAAAAAAAYAAAADAAIAAAAAAAcAAAADAAMAAAAAAAgAAAADAAQAAAAAAAkAAAADAAUAAAABAAQAAAADAAAAAAABAAUAAAADAAEAAAABAAYAAAADAAIAAAABAAcAAAADAAMAAAABAAgAAAADAAQAAAABAAkAAAADAAUAAAACAAQAAAACAAAAAAACAAUAAAACAAEAAAACAAYAAAACAAIAAAACAAcAAAACAAMAAAACAAgAAAACAAQAAAACAAkAAAACAAUAAAAKAAQAAAAJAAAAAAAKAAUAAAAJAAEAAAAKAAYAAAAJAAIAAAAKAAcAAAAJAAMAAAAKAAgAAAAJAAQAAAAKAAkAAAAJAAUAAAADAAQAAAADAAAAAAADAAUAAAADAAEAAAADAAYAAAADAAIAAAADAAcAAAADAAMAAAADAAgAAAADAAQAAAADAAkAAAADAAUAAAAEAAQAAAACAAAAAAAEAAUAAAACAAEAAAAEAAYAAAACAAIAAAAEAAcAAAACAAMAAAAEAAgAAAACAAQAAAAEAAkAAAACAAUAAAAFAAQAAAACAAAAAAAFAAUAAAACAAEAAAAFAAYAAAACAAIAAAAFAAcAAAACAAMAAAAFAAgAAAACAAQAAAAFAAkAAAACAAUAAAAGAAQAAAADAAAAAAAGAAUAAAADAAEAAAAGAAYAAAADAAIAAAAGAAcAAAADAAMAAAAGAAgAAAADAAQAAAAGAAkAAAADAAUAAAAHAAQAAAACAAAAAAAHAAUAAAACAAEAAAAHAAYAAAACAAIAAAAHAAcAAAACAAMAAAAHAAgAAAACAAQAAAAHAAkAAAACAAUAAAAIAAQAAAADAAAAAAAIAAUAAAADAAEAAAAIAAYAAAADAAIAAAAIAAcAAAADAAMAAAAIAAgAAAADAAQAAAAIAAkAAAADAAUAAAAJAAQAAAAEAAAAAAAJAAUAAAAEAAEAAAAJAAYAAAAEAAIAAAAJAAcAAAAEAAMAAAAJAAgAAAAEAAQAAAAJAAkAAAAEAAUAAAA=")
 tile_set = SubResource("TileSet_3em1u")
+
+[node name="Espinas" type="TileMapLayer" parent="." unique_id=20562005]
+tile_map_data = PackedByteArray("AAABAAMAAAAAAAEAAAACAAMAAAABAAEAAAAGAAMAAAAAAAEAAAAHAAMAAAABAAEAAAA=")
+tile_set = SubResource("TileSet_aoydg")
+script = ExtResource("4_wxw8o")

@@ -14,6 +14,10 @@ config/name="Plataformas Integrador"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+BusSe_alesDolor="*uid://b76fh24ko4ysl"
+
 [display]
 
 window/stretch/mode="canvas_items"
