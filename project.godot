@@ -11,17 +11,24 @@ config_version=5
 [application]
 
 config/name="Plataformas Integrador"
+run/main_scene="uid://b0lc36pgcra8t"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]
 
-BusSe_alesDolor="*uid://b76fh24ko4ysl"
+"BusSeñales"="*uid://b76fh24ko4ysl"
 
 [display]
 
-window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
+window/size/viewport_width=512
+window/size/viewport_height=288
+window/size/borderless=true
+window/stretch/mode="viewport"
+
+[gui]
+
+theme/canvas_textures/default_texture_filter=1
 
 [physics]
 
@@ -29,6 +36,8 @@ window/stretch/aspect="expand"
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+textures/stretch/aspect="expand"

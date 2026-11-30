@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://iwffeq0b5nxw"]
+
+[ext_resource type="Script" uid="uid://s2451fkci4tg" path="res://Scripts/ScriptsJugador/ControladorMovimiento.gd" id="1_cnkc8"]
+[ext_resource type="Script" uid="uid://c03pqntfmvou5" path="res://Scripts/ScriptsJugador/Player.gd" id="1_i8vih"]
+[ext_resource type="Script" uid="uid://c0437j35iis8t" path="res://Scripts/ScriptsJugador/ControladorColisiones.gd" id="2_6njrx"]
+[ext_resource type="Texture2D" uid="uid://d163it6lglu77" path="res://Assets/Treasure Hunters/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/01-Idle/Idle 01.png" id="3_qgqwx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aoydg"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_aoydg"]
+radius = 9.0
+height = 18.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3em1u"]
+size = Vector2(5, 17)
+
+[node name="Player" type="CharacterBody2D" unique_id=1613578770]
+script = ExtResource("1_i8vih")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1591819013]
+shape = SubResource("RectangleShape2D_aoydg")
+
+[node name="NodoColision" type="Area2D" parent="." unique_id=67309122]
+collision_layer = 6
+collision_mask = 6
+script = ExtResource("2_6njrx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NodoColision" unique_id=1601440291]
+shape = SubResource("CapsuleShape2D_aoydg")
+
+[node name="ControladorMovimiento" type="Node2D" parent="." unique_id=1746203902]
+script = ExtResource("1_cnkc8")
+
+[node name="ColisionEspada" type="CollisionShape2D" parent="." unique_id=29081711]
+visible = false
+position = Vector2(-8.5, -0.5)
+shape = SubResource("RectangleShape2D_3em1u")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2035081863]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1841634131]
+texture = ExtResource("3_qgqwx")
+
+[connection signal="body_entered" from="NodoColision" to="NodoColision" method="_on_body_entered"]
