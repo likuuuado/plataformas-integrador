@@ -63,7 +63,7 @@ func TerminarAnimacion() -> void:
 
 func MorderJugador(body: Node2D) -> void:
 	if estadoActual != Estado.ABIERTA:
-		print("La almeja no está abierta")
+		
 		return
 
 	if not body.is_in_group("Jugador"):
@@ -71,6 +71,7 @@ func MorderJugador(body: Node2D) -> void:
 		return
 
 	estadoActual = Estado.CERRANDOSE
+	print("Mordio")
 	animacion.play("Cerrandose")
 
 #endregion

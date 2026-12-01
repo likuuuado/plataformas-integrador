@@ -14,3 +14,5 @@ func _process(delta: float) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body is TileMapLayer:
 		print("auch")
+	elif body.is_in_group("Enemigos"):
+		print("AAAUCH")

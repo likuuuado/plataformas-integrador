@@ -83,11 +83,11 @@ animation = &"Cerrada"
 position = Vector2(1.5, 5)
 shape = SubResource("RectangleShape2D_3em1u")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=492560681]
+[node name="Area2D" type="Area2D" parent="." unique_id=492560681 groups=["Enemigos"]]
 collision_layer = 7
 collision_mask = 7
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=474460256]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=474460256 groups=["Enemigos"]]
 position = Vector2(0.5, 11.5)
 shape = SubResource("RectangleShape2D_aoydg")
 

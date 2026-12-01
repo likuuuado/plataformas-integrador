@@ -453,8 +453,6 @@ script = ExtResource("4_wxw8o")
 [node name="Player" parent="." unique_id=1613578770 instance=ExtResource("5_nhmaw")]
 position = Vector2(-27, -26)
 
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1266966786]
-
 [node name="plataformas" type="Node" parent="." unique_id=1930231344]
 
 [node name="PlataformaMovil" parent="plataformas" unique_id=1062411800 instance=ExtResource("6_htlm0")]
@@ -463,4 +461,4 @@ position = Vector2(-27, -26)
 position = Vector2(239, 7)
 
 [node name="PlataformaAlmeja" parent="plataformas" unique_id=1915667964 instance=ExtResource("8_5hai3")]
-position = Vector2(78, 45)
+position = Vector2(78, 42)
