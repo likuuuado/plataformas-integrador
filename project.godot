@@ -26,6 +26,10 @@ window/size/viewport_height=288
 window/size/borderless=true
 window/stretch/mode="viewport"
 
+[global_group]
+
+Jugador=""
+
 [gui]
 
 theme/canvas_textures/default_texture_filter=1

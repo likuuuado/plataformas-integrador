@@ -14,7 +14,7 @@ height = 18.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3em1u"]
 size = Vector2(5, 17)
 
-[node name="Player" type="CharacterBody2D" unique_id=1613578770]
+[node name="Player" type="CharacterBody2D" unique_id=1613578770 groups=["Jugador"]]
 script = ExtResource("1_i8vih")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1591819013]

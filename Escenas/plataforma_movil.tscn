@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://ch2kbr5fkq4er"]
+
+[ext_resource type="Texture2D" uid="uid://cdvakd7djhwpe" path="res://Assets/Treasure Hunters/Treasure Hunters/Pirate Ship/Sprites/Tilesets/Platforms (32x32).png" id="1_8t48c"]
+[ext_resource type="Script" uid="uid://dlcvgu1sogi6s" path="res://Scripts/Plataformas/plataforma_movil.gd" id="2_xqvpd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3em1u"]
+atlas = ExtResource("1_8t48c")
+region = Rect2(127.92717, 59.551052, 32.308487, 22.415798)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aoydg"]
+size = Vector2(32, 6)
+
+[node name="PlataformaMovil" type="AnimatableBody2D" unique_id=1062411800]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1886003848]
+texture = SubResource("AtlasTexture_3em1u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=640436883]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_aoydg")
+
+[node name="ControladorMovimiento" type="Node2D" parent="." unique_id=1394439465]
+script = ExtResource("2_xqvpd")

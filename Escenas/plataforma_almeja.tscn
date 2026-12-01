@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://crb8hh3emhfn8"]
+
+[ext_resource type="Texture2D" uid="uid://n77rfxbpbg17" path="res://Assets/Treasure Hunters/Treasure Hunters/Shooter Traps/Sprites/Seashell/Seashell Opening/1.png" id="1_el43w"]
+[ext_resource type="Texture2D" uid="uid://butcekr5hltos" path="res://Assets/Treasure Hunters/Treasure Hunters/Shooter Traps/Sprites/Seashell/Seashell Idle/1.png" id="2_o76e5"]
+[ext_resource type="Texture2D" uid="uid://bonueernjhcsv" path="res://Assets/Treasure Hunters/Treasure Hunters/Shooter Traps/Sprites/Seashell/Seashell Hit/2.png" id="3_vonru"]
+[ext_resource type="Texture2D" uid="uid://bb3rvdpbf72h5" path="res://Assets/Treasure Hunters/Treasure Hunters/Shooter Traps/Sprites/Seashell/Seashell Opening/3.png" id="4_b5ntl"]
+[ext_resource type="Texture2D" uid="uid://b0dj3c54nj758" path="res://Assets/Treasure Hunters/Treasure Hunters/Shooter Traps/Sprites/Seashell/Seashell Opening/2.png" id="5_7julc"]
+[ext_resource type="Texture2D" uid="uid://dn6vun0avqubj" path="res://Assets/Treasure Hunters/Treasure Hunters/Shooter Traps/Sprites/Seashell/Seashell Opening/4.png" id="6_vin82"]
+[ext_resource type="Texture2D" uid="uid://djre0jkdu0x5x" path="res://Assets/Treasure Hunters/Treasure Hunters/Shooter Traps/Sprites/Seashell/Seashell Hit/3.png" id="6_vonru"]
+[ext_resource type="Texture2D" uid="uid://cwdgi67w7snrw" path="res://Assets/Treasure Hunters/Treasure Hunters/Shooter Traps/Sprites/Seashell/Seashell Opening/5.png" id="7_585m5"]
+[ext_resource type="Script" uid="uid://bv1v15oqe4b78" path="res://Scripts/Plataformas/controlador_almeja.gd" id="9_b5ntl"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3em1u"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_585m5")
+}],
+"loop": 1,
+"name": &"Abierta",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_el43w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_o76e5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_vonru")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_b5ntl")
+}],
+"loop": 0,
+"name": &"Abriendose",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_vonru")
+}],
+"loop": 1,
+"name": &"Cerrada",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_585m5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_vin82")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_b5ntl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_7julc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_el43w")
+}],
+"loop": 0,
+"name": &"Cerrandose",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3em1u"]
+size = Vector2(27, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aoydg"]
+size = Vector2(29, 9)
+
+[node name="PlataformaAlmeja" type="AnimatableBody2D" unique_id=1915667964]
+scale = Vector2(1.5, 1.5)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1220401644]
+sprite_frames = SubResource("SpriteFrames_3em1u")
+animation = &"Cerrada"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=83157242]
+position = Vector2(1.5, 5)
+shape = SubResource("RectangleShape2D_3em1u")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=492560681]
+collision_layer = 7
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=474460256]
+position = Vector2(0.5, 11.5)
+shape = SubResource("RectangleShape2D_aoydg")
+
+[node name="ControladorAlmeja" type="Node2D" parent="." unique_id=1788535514]
+script = ExtResource("9_b5ntl")
+tiempoCerrada = 5.0
+tiempoAbierta = 4.0
+
+[connection signal="body_entered" from="Area2D" to="ControladorAlmeja" method="MorderJugador"]

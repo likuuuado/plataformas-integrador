@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://brmxdic7k1ehr"]
+
+[ext_resource type="Texture2D" uid="uid://cdvakd7djhwpe" path="res://Assets/Treasure Hunters/Treasure Hunters/Pirate Ship/Sprites/Tilesets/Platforms (32x32).png" id="1_eky3x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3em1u"]
+atlas = ExtResource("1_eky3x")
+region = Rect2(31.754389, 32.53958, 96.37681, 8.324043)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aoydg"]
+size = Vector2(96, 3)
+
+[node name="PlataformaAtravesable" type="AnimatableBody2D" unique_id=1065371773]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=27810164]
+texture = SubResource("AtlasTexture_3em1u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=145892032]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_aoydg")
+one_way_collision = true
