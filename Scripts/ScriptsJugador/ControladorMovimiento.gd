@@ -4,11 +4,11 @@ extends Node
 
 @onready var player: CharacterBody2D = get_parent()
 
-@export var velocidadMaxima: float = 100.0
-@export var aceleracion: float = 400.0
+@export var velocidadMaxima: float = 80.0
+@export var aceleracion: float = 300.0
 @export var desaceleracion: float = 1000.0
 @export var gravedad: float = 900.0
-@export var fuerzaSalto: float = 300.0
+@export var fuerzaSalto: float = 250.0
 @export var caidaRapida: float = 2.5
 @export var coyoteTime: float = 0.1
 
