@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://m41vchxne1c4" path="res://Escenas/cofre.tscn" id="14_mbule"]
 [ext_resource type="PackedScene" uid="uid://do1l5jdew6t57" path="res://Escenas/win_condition.tscn" id="15_i8y4t"]
 [ext_resource type="Script" uid="uid://cd7oo83m6puup" path="res://Scripts/segunda_fase.gd" id="15_klycv"]
+[ext_resource type="Texture2D" uid="uid://0bji8cgnia72" path="res://Assets/Treasure Hunters/Treasure Hunters/Palm Tree Island/Sprites/Background/BG Image.png" id="17_kkahe"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4hew7"]
 texture = ExtResource("1_g3dvk")
@@ -699,3 +700,12 @@ distanciaPatrulla = 20.0
 
 [node name="Contorl" type="Node2D" parent="SegundaFase" unique_id=1578543912]
 script = ExtResource("15_klycv")
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=1187469843]
+layer = -1
+
+[node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=1052709492]
+z_index = -1
+position = Vector2(256, 144)
+scale = Vector2(1.4, 2.3)
+texture = ExtResource("17_kkahe")
