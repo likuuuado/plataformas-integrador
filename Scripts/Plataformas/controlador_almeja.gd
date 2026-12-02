@@ -26,7 +26,7 @@ func _ready() -> void:
 	colisionPlataforma.disabled
 
 	animacion.animation_finished.connect(TerminarAnimacion)
-	areaDeteccion.body_entered.connect(MorderJugador)
+	
 
 func _process(delta: float) -> void:
 	if estadoActual == Estado.CERRADA:

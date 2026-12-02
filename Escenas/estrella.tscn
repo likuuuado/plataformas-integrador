@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://bwni5b3yytf82"]
+
+[ext_resource type="Texture2D" uid="uid://bfbp0vvx5h71j" path="res://Assets/Treasure Hunters/Treasure Hunters/The Crusty Crew/Sprites/Pink Star/02-Run/Run 01.png" id="1_bg63x"]
+[ext_resource type="Script" uid="uid://5tdv5ipxrdiu" path="res://Scripts/Estrella/estrella.gd" id="1_bnio3"]
+[ext_resource type="Texture2D" uid="uid://sgkoklnoy7sr" path="res://Assets/Treasure Hunters/Treasure Hunters/The Crusty Crew/Sprites/Pink Star/02-Run/Run 02.png" id="2_bnio3"]
+[ext_resource type="Texture2D" uid="uid://dyb5bv6j4ojsu" path="res://Assets/Treasure Hunters/Treasure Hunters/The Crusty Crew/Sprites/Pink Star/02-Run/Run 03.png" id="3_h70dg"]
+[ext_resource type="Texture2D" uid="uid://bdan0jbggxqu3" path="res://Assets/Treasure Hunters/Treasure Hunters/The Crusty Crew/Sprites/Pink Star/02-Run/Run 04.png" id="4_5jt82"]
+[ext_resource type="Texture2D" uid="uid://b3puyljqfh365" path="res://Assets/Treasure Hunters/Treasure Hunters/The Crusty Crew/Sprites/Pink Star/02-Run/Run 05.png" id="5_5lt5o"]
+[ext_resource type="Texture2D" uid="uid://c8qktu1c14hrd" path="res://Assets/Treasure Hunters/Treasure Hunters/The Crusty Crew/Sprites/Pink Star/02-Run/Run 06.png" id="6_0yrad"]
+[ext_resource type="Script" uid="uid://cochcahokcaf2" path="res://Scripts/Estrella/controlador_estrella.gd" id="8_h70dg"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3em1u"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_bg63x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_bnio3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_h70dg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_5jt82")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_5lt5o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_0yrad")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 9.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3em1u"]
+size = Vector2(15, 18)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3em1u"]
+radius = 8.0
+height = 20.0
+
+[node name="Estrella" type="CharacterBody2D" unique_id=1447198913 groups=["Enemigos"]]
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_bnio3")
+gravedad = 100.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1924772712]
+sprite_frames = SubResource("SpriteFrames_3em1u")
+frame_progress = 0.2457509
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=497386052]
+position = Vector2(0.5, 3)
+shape = SubResource("RectangleShape2D_3em1u")
+
+[node name="Deteccion" type="Area2D" parent="." unique_id=1943897350 groups=["Enemigos"]]
+collision_layer = 7
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Deteccion" unique_id=658149599 groups=["Enemigos"]]
+position = Vector2(0, 3)
+shape = SubResource("CapsuleShape2D_3em1u")
+
+[node name="ControladorEstrella" type="Node2D" parent="." unique_id=1313312520]
+script = ExtResource("8_h70dg")
+
+[connection signal="body_entered" from="Deteccion" to="ControladorEstrella" method="ColJugador"]

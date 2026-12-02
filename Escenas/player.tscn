@@ -7,10 +7,10 @@
 [ext_resource type="Script" uid="uid://dnsbi6r0w6ghn" path="res://Scripts/ScriptsJugador/controlador_camara.gd" id="5_cgfde"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aoydg"]
+size = Vector2(16, 19)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_aoydg"]
-radius = 9.0
-height = 18.0
+height = 20.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3em1u"]
 size = Vector2(5, 17)
@@ -19,6 +19,7 @@ size = Vector2(5, 17)
 script = ExtResource("1_i8vih")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1591819013]
+position = Vector2(0, 1.5)
 shape = SubResource("RectangleShape2D_aoydg")
 
 [node name="NodoColision" type="Area2D" parent="." unique_id=67309122]
