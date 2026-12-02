@@ -621,7 +621,7 @@ gravedad = 900.0
 
 [node name="ControladorNivel" type="Node2D" parent="." unique_id=746813383]
 script = ExtResource("10_kjdtq")
-tiempoFaseUno = 400.0
+tiempoFaseUno = 10.0
 tiempoFaseDos = 200.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2000285433]

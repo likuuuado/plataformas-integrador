@@ -27,4 +27,6 @@ func _process(delta: float) -> void:
 	gameUI.ActualizarTemporizador(tiempoRestante)
 
 	if tiempoRestante <= 0:
-		print("¡Tiempo agotado!")
+		tiempoRestante = 0
+		faseActual = Fase.TERMINADA
+		$"../Player".Morir()

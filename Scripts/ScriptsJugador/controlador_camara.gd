@@ -10,6 +10,7 @@ var tiempoRestante: float = 0.0
 var posicionOriginal: Vector2
 
 func _ready() -> void:
+	BusSeñales.SacudirCamara.connect(IniciarSacudida)
 	IniciarSacudida()
 
 func _process(delta: float) -> void:

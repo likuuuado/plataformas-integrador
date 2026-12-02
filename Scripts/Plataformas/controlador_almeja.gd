@@ -71,7 +71,8 @@ func MorderJugador(body: Node2D) -> void:
 		return
 
 	estadoActual = Estado.CERRANDOSE
-	print("Mordio")
+	
 	animacion.play("Cerrandose")
+	body.Morir()
 
 #endregion

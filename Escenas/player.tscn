@@ -3,8 +3,13 @@
 [ext_resource type="Script" uid="uid://s2451fkci4tg" path="res://Scripts/ScriptsJugador/ControladorMovimiento.gd" id="1_cnkc8"]
 [ext_resource type="Script" uid="uid://c03pqntfmvou5" path="res://Scripts/ScriptsJugador/Player.gd" id="1_i8vih"]
 [ext_resource type="Script" uid="uid://c0437j35iis8t" path="res://Scripts/ScriptsJugador/ControladorColisiones.gd" id="2_6njrx"]
-[ext_resource type="Texture2D" uid="uid://d163it6lglu77" path="res://Assets/Treasure Hunters/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/01-Idle/Idle 01.png" id="3_qgqwx"]
 [ext_resource type="Script" uid="uid://dnsbi6r0w6ghn" path="res://Scripts/ScriptsJugador/controlador_camara.gd" id="5_cgfde"]
+[ext_resource type="Texture2D" uid="uid://cnb7h7yyvhgif" path="res://Assets/Treasure Hunters/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/02-Run/Run 02.png" id="5_ohiiw"]
+[ext_resource type="Texture2D" uid="uid://b28hr61kcv4ub" path="res://Assets/Treasure Hunters/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/07-Dead Hit/Dead Hit 02.png" id="6_ohiiw"]
+[ext_resource type="Texture2D" uid="uid://dcngruu2erhwc" path="res://Assets/Treasure Hunters/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/07-Dead Hit/Dead Hit 03.png" id="7_knqkl"]
+[ext_resource type="Texture2D" uid="uid://icrghybo6kog" path="res://Assets/Treasure Hunters/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/07-Dead Hit/Dead Hit 04.png" id="8_ul4kv"]
+[ext_resource type="Texture2D" uid="uid://bqthd2l1mbajh" path="res://Assets/Treasure Hunters/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Captain Clown Nose without Sword/07-Dead Hit/Dead Hit 01.png" id="9_oba5i"]
+[ext_resource type="Script" uid="uid://brbbkrirgt01m" path="res://Scripts/ScriptsJugador/controlador_animaciones.gd" id="10_knqkl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aoydg"]
 size = Vector2(16, 19)
@@ -14,6 +19,34 @@ height = 20.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3em1u"]
 size = Vector2(5, 17)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3em1u"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_ohiiw")
+}],
+"loop": 1,
+"name": &"Caminar",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_ohiiw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_knqkl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ul4kv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_oba5i")
+}],
+"loop": 0,
+"name": &"Morir",
+"speed": 6.0
+}]
 
 [node name="Player" type="CharacterBody2D" unique_id=1613578770 groups=["Jugador"]]
 script = ExtResource("1_i8vih")
@@ -38,14 +71,16 @@ visible = false
 position = Vector2(-8.5, -0.5)
 shape = SubResource("RectangleShape2D_3em1u")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2035081863]
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1841634131]
-texture = ExtResource("3_qgqwx")
-
 [node name="Camera2D" type="Camera2D" parent="." unique_id=871488685]
 
 [node name="ControladorCamara" type="Node2D" parent="Camera2D" unique_id=7915191]
 script = ExtResource("5_cgfde")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=931000243]
+sprite_frames = SubResource("SpriteFrames_3em1u")
+animation = &"Caminar"
+
+[node name="ControladorAnimaciones" type="Node2D" parent="AnimatedSprite2D" unique_id=913524930]
+script = ExtResource("10_knqkl")
 
 [connection signal="body_entered" from="NodoColision" to="NodoColision" method="_on_body_entered"]
