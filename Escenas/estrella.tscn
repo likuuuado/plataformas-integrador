@@ -36,7 +36,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3em1u"]
-size = Vector2(15, 18)
+size = Vector2(13, 15)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3em1u"]
 radius = 8.0
@@ -53,7 +53,7 @@ sprite_frames = SubResource("SpriteFrames_3em1u")
 frame_progress = 0.2457509
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=497386052]
-position = Vector2(0.5, 3)
+position = Vector2(0.5, 4.5)
 shape = SubResource("RectangleShape2D_3em1u")
 
 [node name="Deteccion" type="Area2D" parent="." unique_id=1943897350 groups=["Enemigos"]]

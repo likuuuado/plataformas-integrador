@@ -8,7 +8,7 @@ extends Node
 @export var aceleracion: float = 300.0
 @export var desaceleracion: float = 1000.0
 @export var gravedad: float = 900.0
-@export var fuerzaSalto: float = 250.0
+@export var fuerzaSalto: float = 260.0
 @export var caidaRapida: float = 2.5
 @export var coyoteTime: float = 0.1
 
@@ -31,6 +31,7 @@ func ActualizarMovimiento(delta: float) -> void:
 		tempCoyote = coyoteTime
 	else:
 		tempCoyote -= delta
+	player.get_node("EspadaArea").position.x = absf(player.get_node("EspadaArea").position.x) * direccion
 
 
 	if Input.is_action_just_pressed("ui_up") and tempCoyote > 0:
@@ -53,3 +54,6 @@ func ActualizarMovimiento(delta: float) -> void:
 			0.0,
 			desaceleracion * delta
 		)
+func AumentarVelocidad(vel: float, acel : float) -> void:
+	velocidadMaxima = vel
+	aceleracion = acel

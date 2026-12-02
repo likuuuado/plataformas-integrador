@@ -1,9 +1,13 @@
 extends CharacterBody2D
 
+#region variables
 @export var velocidad: float = 50.0
 @export var distanciaPatrulla: float = 100.0
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @export var gravedad: float = 980.0
+
+#endregion
+
 func _ready() -> void:
 	sprite.play("default")
 

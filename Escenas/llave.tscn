@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://d3otsia8ulxgs"]
+
+[ext_resource type="Script" uid="uid://boqvx1mxvatci" path="res://Scripts/llave.gd" id="1_eo2i0"]
+[ext_resource type="Texture2D" uid="uid://blw74dby6b807" path="res://Assets/Treasure Hunters/Treasure Hunters/Merchant Ship/Sprites/Chest Key/Idle/5.png" id="1_o7t4g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3em1u"]
+size = Vector2(8, 15)
+
+[node name="Llave" type="Area2D" unique_id=2100509252 groups=["Interacciones"]]
+script = ExtResource("1_eo2i0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1182267114]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_3em1u")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=982851878]
+texture = ExtResource("1_o7t4g")
