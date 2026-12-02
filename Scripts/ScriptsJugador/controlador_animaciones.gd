@@ -13,6 +13,7 @@ func Morir() -> void:
 func AlTerminarAnimacion() -> void:
 	if animacion.animation == "Morir":
 		print("ff")
+		BusSeñales.AnimacionMuerteTerminada.emit()
 
 func ActualizarAnimacion() -> void:
 	animacion.flip_h = controladorMovimiento.direccion < 0

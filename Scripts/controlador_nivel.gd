@@ -23,6 +23,7 @@ func _ready() -> void:
 	tiempoRestante = tiempoFaseUno
 	BusSeñales.EspadaObtenida.connect(CambiarAFaseDos)
 	BusSeñales.InicioAlcanzado.connect(CompletarNivel)
+	BusSeñales.AnimacionMuerteTerminada.connect(MostrarDerrota)
 
 func _process(delta: float) -> void:
 	if faseActual == Fase.TERMINADA:
@@ -47,10 +48,15 @@ func CambiarAFaseDos() -> void:
 
 	controladorMovimiento.AumentarVelocidad(velocidadFaseDos,aceleracionFaseDos)
 	segundaFase.ActivarFase()
-	
+
+
 func CompletarNivel() -> void:
 	if faseActual != Fase.FASEDOS:
 		return
 
 	faseActual = Fase.TERMINADA
-	print("¡Nivel completado!")
+	gameUI.MostrarVictoria()
+	
+func MostrarDerrota() -> void:
+	faseActual = Fase.TERMINADA
+	gameUI.MostrarDerrota()

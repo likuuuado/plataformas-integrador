@@ -634,6 +634,38 @@ theme_override_font_sizes/font_size = 20
 text = "320"
 metadata/_edit_use_anchors_ = true
 
+[node name="MenuFinal" type="Control" parent="CanvasLayer" unique_id=1159111735]
+visible = false
+layout_mode = 3
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -472.0
+offset_bottom = -248.0
+
+[node name="Panel" type="Panel" parent="CanvasLayer/MenuFinal" unique_id=702457721]
+layout_mode = 0
+offset_right = 513.0
+offset_bottom = 292.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MenuFinal/Panel" unique_id=1046526618]
+layout_mode = 0
+offset_left = 138.0
+offset_top = 65.0
+offset_right = 395.0
+offset_bottom = 191.0
+
+[node name="Titulo" type="Label" parent="CanvasLayer/MenuFinal/Panel/VBoxContainer" unique_id=73581404]
+layout_mode = 2
+text = "Diseño de UI es mi pasion"
+
+[node name="BotonReiniciar" type="Button" parent="CanvasLayer/MenuFinal/Panel/VBoxContainer" unique_id=1395477345]
+layout_mode = 2
+text = "Reiniciar"
+
+[node name="BotonSalir" type="Button" parent="CanvasLayer/MenuFinal/Panel/VBoxContainer" unique_id=191448922]
+layout_mode = 2
+text = "Cerrar"
+
 [node name="primera fase" type="Node" parent="." unique_id=1130169241]
 
 [node name="Estrella" parent="primera fase" unique_id=274867226 instance=ExtResource("9_pcg50")]
@@ -709,3 +741,9 @@ z_index = -1
 position = Vector2(256, 144)
 scale = Vector2(1.4, 2.3)
 texture = ExtResource("17_kkahe")
+
+[node name="Llave" parent="." unique_id=29493258 instance=ExtResource("13_is13a")]
+position = Vector2(119, 22)
+
+[node name="Cofre" parent="." unique_id=1411705330 instance=ExtResource("14_mbule")]
+position = Vector2(283, 30)

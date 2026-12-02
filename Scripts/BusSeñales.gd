@@ -5,3 +5,4 @@ signal BloqueoFrontal
 signal SacudirCamara 
 signal EspadaObtenida
 signal InicioAlcanzado
+signal AnimacionMuerteTerminada
