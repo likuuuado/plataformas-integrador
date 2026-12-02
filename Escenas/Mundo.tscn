@@ -741,9 +741,3 @@ z_index = -1
 position = Vector2(256, 144)
 scale = Vector2(1.4, 2.3)
 texture = ExtResource("17_kkahe")
-
-[node name="Llave" parent="." unique_id=29493258 instance=ExtResource("13_is13a")]
-position = Vector2(119, 22)
-
-[node name="Cofre" parent="." unique_id=1411705330 instance=ExtResource("14_mbule")]
-position = Vector2(283, 30)
